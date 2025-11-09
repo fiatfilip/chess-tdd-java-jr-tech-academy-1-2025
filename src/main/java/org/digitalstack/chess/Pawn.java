@@ -44,7 +44,26 @@ public class Pawn {
     }
 
     public void move(MovementType movementType, int newX, int newY) {
-        throw new UnsupportedOperationException("Need to implement Pawn.move()") ;
+       if(!((chessBoard.isLegalBoardPosition(newX, newY)))){
+           setXCoordinate(getXCoordinate());
+           setYCoordinate(getYCoordinate());
+           return;
+       }
+        if (newX != getXCoordinate())
+        {
+            setXCoordinate(getXCoordinate());
+            setYCoordinate(getYCoordinate());
+            return;
+        }
+        if(newY - getYCoordinate() > 1)
+        {
+            setXCoordinate(getXCoordinate());
+            setYCoordinate(getYCoordinate());
+            return;
+        }
+        setXCoordinate(newX);
+        setYCoordinate(newY);
+
     }
 
     @Override
