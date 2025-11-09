@@ -1,5 +1,8 @@
 package org.digitalstack.chess;
 
+import static org.digitalstack.chess.MovementType.CAPTURE;
+import static org.digitalstack.chess.MovementType.MOVE;
+
 public class Pawn {
 
     private ChessBoard chessBoard;
@@ -44,7 +47,25 @@ public class Pawn {
     }
 
     public void move(MovementType movementType, int newX, int newY) {
-        throw new UnsupportedOperationException("Need to implement Pawn.move()") ;
+        int currentYCoordinate = getYCoordinate();
+        int currentXCoordinate = getXCoordinate();
+        int direction = newY - currentYCoordinate;
+        int expectedDirection = getPieceColor().equals(PieceColor.BLACK) ? -1 : 1;
+
+        if (movementType.equals(MOVE)) {
+            if ((newX == currentXCoordinate) && (direction == expectedDirection)) {
+                setYCoordinate(newY);
+            } else {
+                System.out.println("Invalid move!");
+            }
+        } else if (movementType.equals(CAPTURE)) {
+            if ((Math.abs(newX - currentXCoordinate) == 1) && (direction == expectedDirection)) {
+                setYCoordinate(newY);
+                setXCoordinate(newX);
+            } else {
+                System.out.println("Invalid capture!");
+            }
+        }
     }
 
     @Override
