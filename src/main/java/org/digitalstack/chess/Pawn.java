@@ -39,12 +39,32 @@ public class Pawn {
         return this.pieceColor;
     }
 
-    private void setPieceColor(PieceColor value) {
+    public void setPieceColor(PieceColor value) {
         pieceColor = value;
     }
 
     public void move(MovementType movementType, int newX, int newY) {
-        throw new UnsupportedOperationException("Need to implement Pawn.move()") ;
+        if (chessBoard == null || !chessBoard.isLegalBoardPosition(newX, newY))
+            return;
+        if(movementType == MovementType.MOVE) {
+            if (pieceColor == PieceColor.BLACK && newX == xCoordinate && newY == yCoordinate - 1) {
+                yCoordinate = newY;
+            }
+            if (pieceColor == PieceColor.WHITE && newX == xCoordinate && newY == yCoordinate + 1) {
+                yCoordinate = newY;
+            }
+        } else {
+            if (Math.abs(newX - xCoordinate) == 1) {
+                if (pieceColor == PieceColor.BLACK && newY == yCoordinate - 1 && chessBoard.isOccupied(newX, newY)) {
+                    xCoordinate = newX;
+                    yCoordinate = newY;
+                }
+                if (pieceColor == PieceColor.WHITE && newY == yCoordinate + 1 && chessBoard.isOccupied(newX, newY)) {
+                    xCoordinate = newX;
+                    yCoordinate = newY;
+                }
+            }
+        }
     }
 
     @Override
