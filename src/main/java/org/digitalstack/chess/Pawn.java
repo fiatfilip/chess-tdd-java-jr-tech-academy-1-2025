@@ -52,6 +52,18 @@ public class Pawn {
         return currentPositionAsString();
     }
 
+    @Override
+    public boolean equals(Object object){
+        if (object instanceof Pawn) {
+            Pawn otherPawn = (Pawn) object;
+            return chessBoard.equals(otherPawn.getChesssBoard())
+                    && xCoordinate == otherPawn.getXCoordinate()
+                    && yCoordinate == otherPawn.getYCoordinate()
+                    && pieceColor.equals(otherPawn.getPieceColor());
+        }
+        return false;
+    }
+
     protected String currentPositionAsString() {
         return String.format("Current X: %s\nCurrent Y: %s\nPiece Color: %s", xCoordinate, yCoordinate, pieceColor);
     }
