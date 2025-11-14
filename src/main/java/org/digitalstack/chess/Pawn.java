@@ -44,7 +44,31 @@ public class Pawn {
     }
 
     public void move(MovementType movementType, int newX, int newY) {
-        throw new UnsupportedOperationException("Need to implement Pawn.move()") ;
+        if (this.chessBoard == null) {
+            throw new IllegalStateException("ChessBoard is null");
+        }
+        if (!this.chessBoard.isLegalBoardPosition(newX, newY)) {
+            throw new IllegalArgumentException("Invalid position");
+        }
+        int direction = (this.pieceColor == PieceColor.WHITE) ? 1 : -1;
+        boolean legalKinematics = false;
+
+        if (movementType == MovementType.MOVE) {
+            if (newX == this.xCoordinate && newY == this.yCoordinate) {
+                legalKinematics = true;
+            }
+        }else if (movementType == MovementType.CAPTURE) {
+            if (Math.abs(newX - this.xCoordinate) == 1 && newY == this.yCoordinate + direction) {
+                legalKinematics = true;
+            }
+        }
+
+        if (legalKinematics) {
+            this.setXCoordinate(newX);
+            this.setYCoordinate(newY);
+        }else {
+            throw new IllegalArgumentException("Invalid movement");
+        }
     }
 
     @Override
