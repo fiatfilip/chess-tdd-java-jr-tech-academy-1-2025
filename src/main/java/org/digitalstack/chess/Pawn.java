@@ -1,5 +1,8 @@
 package org.digitalstack.chess;
 
+import static org.digitalstack.chess.MovementType.MOVE;
+import static org.junit.Assert.assertEquals;
+
 public class Pawn {
 
     private ChessBoard chessBoard;
@@ -44,7 +47,13 @@ public class Pawn {
     }
 
     public void move(MovementType movementType, int newX, int newY) {
-        throw new UnsupportedOperationException("Need to implement Pawn.move()") ;
+        if (movementType.equals(MOVE) && validForForwardMove(newX, newY)) {
+            this.chessBoard.add(this, newX, newY, this.pieceColor);
+        }
+    }
+
+    private boolean validForForwardMove(int xCoordinate, int yCoordinate){
+        return  (pieceColor.equals(PieceColor.BLACK) ? yCoordinate == this.yCoordinate - 1 : yCoordinate == this.yCoordinate + 1) && this.xCoordinate == xCoordinate;
     }
 
     @Override
